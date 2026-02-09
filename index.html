@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Be My Valentine ❤️</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    img {
+      width: 260px;
+      border-radius: 12px;
+    }
+    #yes {
+      font-size: 24px;
+      padding: 14px 36px;
+      margin: 20px;
+      cursor: pointer;
+    }
+    #no {
+      font-size: 18px;
+      padding: 10px 22px;
+      position: absolute;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <img src="https://i.imgur.com/8QfQp6P.png">
+  <h2>I know you might still be mad… 🥺</h2>
+  <h3>But will you be my Valentine? 💖</h3>
+
+  <button id="yes">Yes</button>
+  <button id="no">No</button>
+
+  <script>
+    let yesSize = 24;
+    let noTexts = [
+      "Are you sure? 😳",
+      "Think again 🥺",
+      "You’re not gonna regret it 😭🥹",
+      "Last chance 💔"
+    ];
+    let count = 0;
+
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+
+    noBtn.addEventListener("mouseover", () => {
+      yesSize += 14;
+      yesBtn.style.fontSize = yesSize + "px";
+      noBtn.innerText = noTexts[count % noTexts.length];
+      count++;
+      noBtn.style.left = Math.random() * 80 + "vw";
+      noBtn.style.top = Math.random() * 80 + "vh";
+    });
+
+    yesBtn.addEventListener("click", () => {
+      document.body.innerHTML = `
+        <h1>YAYYYY 💘🎉</h1>
+        <p>You’re officially my Valentine ❤️</p>
+        <p>I promise flowers, hugs & kisses, and no drama and lots of sexy time😌</p>
+        <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" width="300">
+      `;
+    });
+  </script>
+</body>
+</html>
